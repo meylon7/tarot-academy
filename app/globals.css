@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* ערכת נושא בהירה בלבד — אין dark mode (מדיניות סטודיו, ראה CLAUDE.md) */
+:root {
+  --background: #faf9f7;
+  --foreground: #1c1917;
+  --accent: #5b21b6; /* סגול עמוק — ניגודיות AA על רקע בהיר */
+  --accent-soft: #ede9fe;
+  --muted: #57534e;
+  --border: #e7e5e4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--font-heebo);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-heebo), sans-serif;
+}
+
+/* בידוד מחרוזות אנגליות (שמות קלפים) בתוך טקסט עברי RTL */
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
