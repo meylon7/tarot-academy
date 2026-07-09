@@ -66,9 +66,17 @@ test("ניווט קודם/הבא בין שיעורים", async ({ page }) => {
   await expect(page.getByRole("link", { name: /השיעור הקודם/ })).toBeVisible();
 });
 
-test("דף פריסה מציג תרשים", async ({ page }) => {
+test("עמוד הפריסות מציג את כל 5 הפריסות לפי קושי", async ({ page }) => {
+  await page.goto("/spreads");
+  await expect(page.getByRole("link", { name: /קלף יומי/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /הצלב הקלטי/ })).toBeVisible();
+  expect(await page.locator("main li").count()).toBe(5);
+});
+
+test("דף פריסה מציג תרשים עם כל המיקומים", async ({ page }) => {
   await page.goto("/spreads/three-card");
-  await expect(
-    page.getByRole("img", { name: /תרשים מיקומי קלפים/ }),
-  ).toBeVisible();
+  await expect(page.locator("svg [data-position]")).toHaveCount(3);
+  await page.goto("/spreads/celtic-cross");
+  await expect(page.locator("svg [data-position]")).toHaveCount(10);
+  await expect(page.getByText("10 קלפים — המספרים בתרשים")).toBeVisible();
 });
