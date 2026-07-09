@@ -65,9 +65,16 @@ describe("lessonSchema", () => {
   const validLesson = {
     slug: "intro",
     title: "מבוא",
+    chapter: "יסודות",
     order: 1,
     duration_min: 10,
   };
+
+  it("דוחה שיעור בלי chapter", () => {
+    const { chapter: _omitted, ...rest } = validLesson;
+    void _omitted;
+    expect(lessonSchema.safeParse(rest).success).toBe(false);
+  });
 
   it("מקבל שיעור תקין וממלא ברירות מחדל למערכים", () => {
     const result = lessonSchema.safeParse(validLesson);

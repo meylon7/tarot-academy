@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXContent } from "@content-collections/mdx/react";
 import { getLessonBySlug, getLessonsOrdered, getCardBySlug } from "@/lib/content";
+import { LessonNav } from "@/components/LessonNav";
+import { LessonCompleteButton } from "@/components/LessonCompleteButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,17 +23,26 @@ export default async function LessonPage({ params }: Props) {
   const lesson = getLessonBySlug(slug);
   if (!lesson) notFound();
 
+  const ordered = getLessonsOrdered();
+  const index = ordered.findIndex((l) => l.slug === lesson.slug);
+  const prev = index > 0 ? ordered[index - 1] : undefined;
+  const next = index < ordered.length - 1 ? ordered[index + 1] : undefined;
+
   const relatedCards = lesson.related_cards
     .map((cardSlug) => getCardBySlug(cardSlug))
     .filter((card) => card !== undefined);
 
   return (
     <article className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">{lesson.title}</h1>
-      <p className="text-sm text-muted">משך משוער: {lesson.duration_min} דקות</p>
+      <header className="flex flex-col gap-2">
+        <p className="text-sm text-accent">{lesson.chapter}</p>
+        <h1 className="text-3xl font-bold">{lesson.title}</h1>
+        <p className="text-sm text-muted">משך משוער: {lesson.duration_min} דקות</p>
+      </header>
       <div className="prose-tarot flex flex-col gap-4 leading-relaxed">
         <MDXContent code={lesson.mdx} />
       </div>
+      <LessonCompleteButton slug={lesson.slug} />
       {relatedCards.length > 0 && (
         <aside className="border-t border-border pt-4">
           <h2 className="mb-2 font-bold">קלפים קשורים</h2>
@@ -46,6 +57,7 @@ export default async function LessonPage({ params }: Props) {
           </ul>
         </aside>
       )}
+      <LessonNav prev={prev} next={next} />
     </article>
   );
 }

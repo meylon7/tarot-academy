@@ -46,6 +46,7 @@ related_lessons: [intro-major-arcana]
 ```yaml
 slug: intro-major-arcana
 title: מבוא לארקנה הגדולה
+chapter: הקלפים          # שם הפרק שאליו משתייך השיעור (לקיבוץ ב-/learn)
 order: 3
 duration_min: 12
 prerequisites: [intro-tarot-history]

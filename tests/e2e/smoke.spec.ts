@@ -37,6 +37,35 @@ test("דף קלף — טאבים עובדים", async ({ page }) => {
   await expect(page.getByRole("tabpanel")).toContainText("אסטרולוגיה");
 });
 
+test("מפת הלימוד מציגה פרקים ושיעורים לפי סדר", async ({ page }) => {
+  await page.goto("/learn");
+  await expect(page.getByRole("heading", { name: "יסודות" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "קריאה" })).toBeVisible();
+  await expect(page.getByText("6 שיעורים במסלול")).toBeVisible();
+  await expect(page.getByText("מומלץ אחרי: היסטוריה של הטארוט")).toBeVisible();
+});
+
+test("סימון שיעור כהושלם נשמר אחרי refresh", async ({ page }) => {
+  await page.goto("/learn/tarot-history");
+  await page.getByRole("button", { name: "סמן שיעור כהושלם" }).click();
+  await expect(
+    page.getByRole("button", { name: /הושלם — לחץ לביטול/ }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: /הושלם — לחץ לביטול/ }),
+  ).toBeVisible();
+  await page.goto("/learn");
+  await expect(page.getByText("השלמת 1 מתוך 6 שיעורים")).toBeVisible();
+});
+
+test("ניווט קודם/הבא בין שיעורים", async ({ page }) => {
+  await page.goto("/learn/deck-structure");
+  await page.getByRole("link", { name: /השיעור הבא/ }).click();
+  await expect(page).toHaveURL(/\/learn\/intro-major-arcana/);
+  await expect(page.getByRole("link", { name: /השיעור הקודם/ })).toBeVisible();
+});
+
 test("דף פריסה מציג תרשים", async ({ page }) => {
   await page.goto("/spreads/three-card");
   await expect(

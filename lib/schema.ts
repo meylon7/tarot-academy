@@ -56,6 +56,7 @@ export const cardSchema = z
 export const lessonSchema = z.object({
   slug: z.string().min(1),
   title: z.string().min(1),
+  chapter: z.string().min(1),
   order: z.number().int().min(1),
   duration_min: z.number().int().positive(),
   prerequisites: z.array(z.string()).default([]),
