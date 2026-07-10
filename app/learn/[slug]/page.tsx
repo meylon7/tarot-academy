@@ -49,7 +49,7 @@ export default async function LessonPage({ params }: Props) {
           <ul className="flex flex-wrap gap-3">
             {relatedCards.map((card) => (
               <li key={card.slug}>
-                <Link href={`/cards/${card.slug}`} className="text-accent hover:underline">
+                <Link href={`/cards/${card.slug}`} className="text-accent underline hover:opacity-80">
                   {card.name_he} (<span className="ltr-isolate">{card.name_en}</span>)
                 </Link>
               </li>

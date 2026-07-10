@@ -128,7 +128,7 @@ export default async function CardPage({ params }: Props) {
               <li key={spread.slug}>
                 <Link
                   href={`/spreads/${spread.slug}`}
-                  className="text-accent hover:underline"
+                  className="text-accent underline hover:opacity-80"
                 >
                   {spread.title}
                 </Link>

@@ -13,14 +13,14 @@ export function LessonNav({ prev, next }: Props) {
       className="flex items-center justify-between gap-4 border-t border-border pt-4"
     >
       {prev ? (
-        <Link href={`/learn/${prev.slug}`} className="text-accent hover:underline">
+        <Link href={`/learn/${prev.slug}`} className="text-accent underline hover:opacity-80">
           → השיעור הקודם: {prev.title}
         </Link>
       ) : (
         <span />
       )}
       {next ? (
-        <Link href={`/learn/${next.slug}`} className="text-accent hover:underline">
+        <Link href={`/learn/${next.slug}`} className="text-accent underline hover:opacity-80">
           השיעור הבא: {next.title} ←
         </Link>
       ) : (
